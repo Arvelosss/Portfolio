@@ -161,6 +161,22 @@ a{color:inherit;text-decoration:none}
 .back{font:400 12.5px/1 var(--font-m);color:var(--muted);display:inline-flex;gap:8px;align-items:center}
 .back:hover{color:var(--accent-text)}
 
+/* ---------- menu mobile ----------------------------------------------------- */
+.menu-btn{display:inline-flex}
+.menu-btn .ic-close{display:none}
+.site-head.menu-open .menu-btn .ic-open{display:none}
+.site-head.menu-open .menu-btn .ic-close{display:block}
+@media (min-width:900px){.menu-btn{display:none}}
+@media (max-width:899px){
+  .site-head.menu-open{border-color:var(--line-soft)}
+  .site-head.menu-open .primary-nav{display:flex;flex-direction:column;gap:0;
+    position:absolute;top:60px;left:0;right:0;background:var(--bg);
+    padding:6px var(--gutter) 14px;border-bottom:1px solid var(--line-soft);
+    box-shadow:0 18px 32px -20px oklch(0% 0 0 / .5)}
+  .site-head.menu-open .primary-nav a{padding:13px 0;font-size:13px;border-top:1px solid var(--line-soft)}
+  .site-head.menu-open .primary-nav a:first-child{border-top:0}
+}
+
 /* ---------- botões e links ------------------------------------------------- */
 .btn{display:inline-flex;align-items:center;gap:10px;
   font:600 13px/1 var(--font-m);letter-spacing:.02em;
@@ -224,6 +240,7 @@ a{color:inherit;text-decoration:none}
 .op{display:grid;gap:clamp(26px,4vw,60px);padding-block:clamp(44px,7vh,80px);
   border-top:1px solid var(--line-soft);align-items:center}
 .op:first-of-type{border-top:0;padding-top:0}
+.op:last-of-type{padding-bottom:0}
 @media (min-width:980px){
   .op{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
   .op.flip .op-media{order:-1}
@@ -259,19 +276,23 @@ a.panel:hover{border-color:var(--accent);transform:translateY(-3px)}
 a.panel:hover img{filter:none}
 .figcap{margin-top:10px;font:400 11.5px/1.55 var(--font-m);color:var(--faint)}
 
-/* ---------- log de clientes -------------------------------------------------- */
-.log .row{display:grid;grid-template-columns:40px 96px minmax(0,1fr);gap:18px;
-  align-items:center;padding:16px 0;border-top:1px solid var(--line-soft);
-  transition:background .3s}
-.log .row:hover{background:color-mix(in oklab, var(--surface-2) 55%, transparent)}
-.log .i{font:400 12px/1 var(--font-m);color:var(--faint)}
-.log .chip{width:96px;height:44px;filter:grayscale(1) opacity(.8);transition:filter .35s}
-.log .row:hover .chip{filter:none}
-.log h3{font-size:15.5px;font-weight:600;margin-bottom:3px}
-.log p{font-size:13.5px;line-height:1.6;color:var(--muted)}
+/* ---------- galeria de clientes ----------------------------------------------- */
+.logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.lg{position:relative;margin:0}
+.lg .chip{width:100%;height:84px;padding:16px;border:1px solid var(--line-soft);
+  transition:border-color .3s,transform .35s var(--ease)}
+.lg:hover .chip{border-color:var(--accent);transform:translateY(-3px)}
+.lg figcaption{position:absolute;left:0;right:0;top:calc(100% - 3px);z-index:6;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-2);
+  padding:12px 14px;opacity:0;visibility:hidden;transform:translateY(-4px);
+  transition:opacity .25s var(--ease),transform .25s var(--ease),visibility 0s .25s;
+  pointer-events:none;box-shadow:0 18px 34px -18px oklch(0% 0 0 / .55)}
+.lg:hover figcaption,.lg:focus-within figcaption{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.lg b{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+.lg figcaption p{font-size:11.5px;line-height:1.55;color:var(--muted)}
 @media (max-width:560px){
-  .log .row{grid-template-columns:96px minmax(0,1fr)}
-  .log .i{display:none}
+  .logos{grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+  .lg .chip{height:68px;padding:12px}
 }
 
 /* ---------- trajetória -------------------------------------------------------- */
@@ -363,4 +384,19 @@ html.js .reveal.in{opacity:1;transform:none}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
     transition-duration:.01ms!important}
   html.js .reveal{opacity:1;transform:none}
+}
+
+/* ---------- copiar e-mail ----------------------------------------------------- */
+.btn.copied{border-color:var(--ok);color:var(--ok)}
+
+/* ---------- impressão ---------------------------------------------------------- */
+@media print{
+  :root{--bg:#fff;--surface:#fff;--surface-2:#f3f3f3;--line:#b8b8b8;--line-soft:#cfcfcf;
+    --text:#111;--muted:#3d3d3d;--faint:#666;--accent-text:#8a5800;--chip-bg:#fff;--shot-filter:none}
+  body{padding-left:0}
+  .rail,.progress,.skip,.toggles,.menu-btn,.hero .ctas,.closer .ctas,.prevnext,.back,.video .play{display:none!important}
+  .site-head{position:static;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+  html.js .reveal{opacity:1!important;transform:none!important}
+  .block,.op{break-inside:avoid-page}
+  .closer .b::after{content:" igorarvelos@gmail.com";font:400 .5em/1.4 var(--font-m);display:block;margin-top:14px;color:var(--muted)}
 }

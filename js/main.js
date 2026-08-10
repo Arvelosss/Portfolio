@@ -104,6 +104,46 @@
     counters.forEach(runCount);
   }
 
+  /* menu mobile */
+  document.addEventListener("click", function (e) {
+    var head = document.querySelector(".site-head");
+    if (!head) return;
+    var mb = e.target.closest("[data-menu-toggle]");
+    if (mb) {
+      var open = head.classList.toggle("menu-open");
+      mb.setAttribute("aria-expanded", open ? "true" : "false");
+      return;
+    }
+    if (head.classList.contains("menu-open") && (e.target.closest(".primary-nav a") || !e.target.closest(".site-head"))) {
+      head.classList.remove("menu-open");
+      var btn = document.querySelector("[data-menu-toggle]");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  /* copiar e-mail */
+  document.addEventListener("click", function (e) {
+    var c = e.target.closest("[data-copy]");
+    if (!c || c.classList.contains("copied")) return;
+    var v = c.getAttribute("data-copy");
+    function ok() {
+      var orig = c.textContent;
+      c.classList.add("copied");
+      c.textContent = c.getAttribute("data-copied") || "✓";
+      setTimeout(function () { c.classList.remove("copied"); c.textContent = orig; }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(v).then(ok, function () { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var t = document.createElement("textarea");
+      t.value = v; t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select();
+      try { document.execCommand("copy"); ok(); } catch (err) {}
+      document.body.removeChild(t);
+    }
+  });
+
   /* vídeo — facade: só carrega o YouTube após o clique */
   document.addEventListener("click", function (e) {
     var v = e.target.closest("[data-video]");
